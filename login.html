@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AL SAFIYAH ZAIQA BITES</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<header>
+<h1>✨ AL SAFIYAH ZAIQA BITES</h1>
+<p>Arabian Nights • Luxury Dining Experience</p>
+</header>
+
+<section class="hero">
+<div class="overlay"></div>
+<div class="hero-content">
+<h2>Welcome to Al Safiyah Zaiqa Feast Chamber</h2>
+<p>Experience Arabian luxury beneath moonlit flavors</p>
+</div>
+</section>
+
+<section class="menu-section">
+<h2>✨ Curated Feast Selection</h2>
+
+<div class="selected-feast-box">
+<h3>🍽 Selected Dishes for Your Feast</h3>
+
+<div id="selectedDishesContainer" class="selected-dishes-grid">
+<p id="emptyMessage">No dishes selected yet</p>
+</div>
+
+<div class="bill-summary">
+<p>Subtotal: ₹<span id="cartSubtotal">0</span></p>
+<p>GST (18%): ₹<span id="cartGST">0</span></p>
+<h3>Total Cost: ₹<span id="cartTotal">0</span></h3>
+</div>
+</div>
+</section>
+
+<section class="checkout-section">
+<div class="checkout-box">
+
+<div class="checkout-grid">
+
+<div class="cart-panel">
+<h2>🛒 Royal Cart</h2>
+
+<div class="royal-status-panel">
+<h3>🌙 Arabian Live Order Tracker</h3>
+<ul id="orderTracker">
+<li class="active-step">✔ Order Received</li>
+<li>👨‍🍳 Chef Preparing</li>
+<li>🍽 Plating in Progress</li>
+<li>🕯 Serving to Your Table</li>
+</ul>
+</div>
+
+<div id="cartItems"></div>
+
+<div class="bill-summary">
+<p>Subtotal: ₹<span id="subtotal">0</span></p>
+<p>GST (18%): ₹<span id="gst">0</span></p>
+<p>Total: ₹<span id="total">0</span></p>
+<p>Estimated Arrival: <span id="arrivalTime">0</span> mins</p>
+</div>
+</div>
+
+<div class="form-panel">
+<h2>Guest Details</h2>
+
+<input type="text" id="customerName" placeholder="Customer Name">
+<input type="email" id="email" placeholder="Email Address">
+<input type="text" id="tableNumber" placeholder="Table Number">
+<textarea id="notes" placeholder="Special Notes"></textarea>
+
+<label class="checkbox">
+<input type="checkbox" id="takeaway">
+Pack leftover food for takeaway
+</label>
+
+<button onclick="placeOrder()">👑 Confirm Zaiqa Feast</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<div id="popup" class="popup"></div>
+
+<div class="lantern-container">
+<div class="floating-lantern lantern1"></div>
+<div class="floating-lantern lantern2"></div>
+<div class="floating-lantern lantern3"></div>
+<div class="floating-lantern lantern4"></div>
+</div>
+
+<script src="script.js"></script>
+
+
+<script>
+window.onload = function(){
+updateSelectedFeast();
+renderCart();
+}
+
+function placeOrder(){
+
+let name = document.getElementById("customerName").value;
+
+if(name === ""){
+alert("Please enter your name!");
+return;
+}
+
+/* get values from top cart */
+let subtotal = parseInt(document.getElementById("cartSubtotal").innerText) || 0;
+let gst = Math.round(subtotal * 0.18);
+let total = subtotal + gst;
+
+/* generate time */
+let time = Math.floor(Math.random()*20) + 10;
+
+/* update LEFT (Royal Cart) */
+document.getElementById("subtotal").innerText = subtotal;
+document.getElementById("gst").innerText = gst;
+document.getElementById("total").innerText = total;
+document.getElementById("arrivalTime").innerText = time;
+
+/* show popup */
+let popup = document.getElementById("popup");
+popup.innerHTML = "🎉 Thank you " + name + "!<br>Your feast will arrive in " + time + " mins.";
+popup.classList.add("show");
+
+/* hide popup after 3 sec */
+setTimeout(()=>{
+popup.classList.remove("show");
+},3000);
+}
+</script>
+
+</body>

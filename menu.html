@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Menu | AL SAFIYAH ZAIQA BITES</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Poppins,sans-serif;
+background:
+linear-gradient(rgba(10,20,18,.88),rgba(10,20,18,.92)),
+url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-attachment:fixed;
+color:#f5e9da;
+}
+header{
+text-align:center;
+padding:40px 20px;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(8px);
+border-bottom:1px solid rgba(212,175,55,.25);
+}
+header h1{
+font-family:"Crimson Text",serif;
+font-size:3rem;
+color:#d4af37;
+letter-spacing:2px;
+}
+header p{
+margin-top:10px;
+font-size:1.1rem;
+color:#f5e9da;
+}
+.menu-container{
+width:92%;
+max-width:1400px;
+margin:auto;
+padding:40px 0;
+}
+.combo-banner{
+background:linear-gradient(135deg,#d4af37,#8b6b12);
+color:#111;
+padding:25px;
+border-radius:18px;
+margin-bottom:40px;
+box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+.combo-banner h2{
+font-family:"Crimson Text",serif;
+font-size:2rem;
+margin-bottom:12px;
+}
+.combo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:18px;
+}
+.combo-card{
+background:rgba(255,255,255,.15);
+padding:18px;
+border-radius:14px;
+font-weight:600;
+}
+.country-section{
+margin-bottom:45px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(212,175,55,.15);
+backdrop-filter:blur(10px);
+border-radius:22px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.country-title{
+font-family:"Crimson Text",serif;
+font-size:2rem;
+color:#d4af37;
+margin-bottom:20px;
+border-bottom:1px solid rgba(212,175,55,.25);
+padding-bottom:10px;
+}
+.food-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+.food-card{
+background:rgba(255,255,255,.06);
+border-radius:16px;
+padding:18px;
+transition:.35s;
+border:1px solid rgba(255,255,255,.05);
+overflow:hidden;
+}
+.food-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:12px;
+display:block;
+margin-bottom:12px;
+}
+
+.food-card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 12px 25px rgba(0,0,0,.35);
+border-color:#d4af37;
+}
+.food-card h3{
+font-size:1rem;
+margin-bottom:10px;
+color:#fff;
+}
+.price{
+color:#d4af37;
+font-weight:700;
+font-size:1.05rem;
+}
+footer{
+text-align:center;
+padding:25px;
+margin-top:30px;
+background:rgba(0,0,0,.35);
+color:#ddd;
+}
+@media(max-width:768px){
+header h1{font-size:2.2rem}
+.country-title{font-size:1.6rem}
+}
+
+.food-card button{
+margin-top:12px;
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#d4af37;
+color:#111;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.food-card button:hover{
+background:#f0c94a;
+transform:scale(1.03);
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>AL SAFIYAH ZAIQA BITES</h1>
+<p>Dark Arabian Night International Royal Menu</p>
+</header>
+
+<div class="menu-container">
+
+<div class="combo-banner">
+<h2>🌟 Royal Combo Offers</h2>
+<div class="combo-grid">
+<div class="combo-card">Arabian Royal Feast: Shawarma + Al Machboos + Luqaimat = ₹699</div>
+<div class="combo-card">Asian Fusion Combo: Sushi + Ramen + Nasi Goreng = ₹899</div>
+<div class="combo-card">Global Gourmet Combo: Pizza + Butter Chicken + Pho = ₹999</div>
+<div class="combo-card">Dessert Delight Combo: Tiramisu + Crème Brûlée + Gulab Jamun = ₹499</div>
+</div>
+</div>
+<!-- INDIA -->
+<section class="country-section">
+<h2 class="country-title">🇮🇳 India</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80" alt="Hyderabadi Biryani">
+<h3>Hyderabadi Biryani</h3>
+<div class="price">₹320</div>
+<button onclick="addMenuItem('Hyderabadi Biryani',320)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80" alt="Butter Chicken">
+<h3>Butter Chicken</h3>
+<div class="price">₹340</div>
+<button onclick="addMenuItem('Butter Chicken',340)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?auto=format&fit=crop&w=600&q=80" alt="Paneer Butter Masala">
+<h3>Paneer Butter Masala</h3>
+<div class="price">₹280</div>
+<button onclick="addMenuItem('Paneer Butter Masala',280)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80" alt="Masala Dosa">
+<h3>Masala Dosa</h3>
+<div class="price">₹180</div>
+<button onclick="addMenuItem('Masala Dosa',180)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80" alt="Rogan Josh">
+<h3>Rogan Josh</h3>
+<div class="price">₹360</div>
+<button onclick="addMenuItem('Rogan Josh',360)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+<!-- UAE -->
+<section class="country-section">
+<h2 class="country-title">🇦🇪 UAE</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://mybayutcdn.bayut.com/mybayut/wp-content/uploads/al-harees-768x480.jpg" alt="Al Harees"><h3>Al Harees</h3>
+<div class="price">₹350</div>
+<button onclick="addMenuItem('Al Harees',350)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://cookingorgeous.com/wp-content/uploads/2023/12/arabian-chicken-kabsa-machboos-21-1024x683.jpg" alt="Al Machboos">
+<h3>Al Machboos</h3>
+<div class="price">₹420</div>
+<button onclick="addMenuItem('Al Machboos',420)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80" alt="Shawarma">
+<h3>Shawarma</h3>
+<div class="price">₹180</div>
+<button onclick="addMenuItem('Shawarma',180)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://thumbs.dreamstime.com/b/delicious-kuwaiti-luqaimat-golden-honey-drizzle-kuwait-food-photography-culinary-delight-closeup-view-savor-sweetness-367826386.jpg" alt="Luqaimat"><h3>Luqaimat</h3>
+<div class="price">₹140</div>
+<button onclick="addMenuItem('Luqaimat',140)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://jpimg.com.br/uploads/2022/11/balaleet--750x450.jpg" alt="Balaleet">
+<h3>Balaleet</h3>
+<div class="price">₹160</div>
+<button onclick="addMenuItem('Balaleet',160)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+<!-- JAPAN -->
+<section class="country-section">
+<h2 class="country-title">🇯🇵 Japan</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://zendine.co/_next/image/?url=https%3A%2F%2Fd3nrav7vo3lya8.cloudfront.net%2Fprofile_photos%2Fsushi%2F30p.webp&w=3840&q=75" alt="Sushi">
+<h3>Sushi</h3>
+<div class="price">₹400</div>
+<button onclick="addMenuItem('Sushi',400)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://zendine.co/_next/image/?url=https:%2F%2Fdigitalpress.fra1.cdn.digitaloceanspaces.com%2Fq3w1zql%2F2023%2F11%2Fyokohama-ramen.webp&w=3840&q=75" alt="Ramen">
+<h3>Ramen</h3>
+<div class="price">₹280</div>
+<button onclick="addMenuItem('Ramen',280)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://foodiesonly.in/_next/image?url=https:%2F%2Fs7ap1.scene7.com%2Fis%2Fimage%2Fitcportalprod%2FSavouring%20the%20Flavours%20of%20Japanese%20Cuisine_Inside%20Banner%202&w=3840&q=75" alt="Tempura">
+<h3>Tempura</h3>
+<div class="price">₹320</div>
+<button onclick="addMenuItem('Tempura',320)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://www.kitchenmomy.com/wp-content/uploads/2025/12/Yaki-Udon-Noodle.jpg" alt="Udon Noodles">
+<h3>Udon Noodles</h3>
+<div class="price">₹260</div>
+<button onclick="addMenuItem('Udon Noodles',260)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.skrU_iQ2rRhGTVyVkZByJQHaHa?pid=Api&P=0&h=180" alt="Teriyaki Chicken">
+<h3>Teriyaki Chicken</h3>
+<div class="price">₹340</div>
+<button onclick="addMenuItem('Teriyaki Chicken',340)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+<!-- CHINA -->
+<section class="country-section">
+<h2 class="country-title">🇨🇳 China</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://img.freepik.com/premium-photo/traditional-chinese-peking-duck-served-with-cucumber-slices-sauces-dark-table-background_996993-11338.jpg?w=996" alt="Peking Duck">
+<h3>Peking Duck</h3>
+<div class="price">₹480</div>
+<button onclick="addMenuItem('Peking Duck',480)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.bFWUT5qaYAb4u9cLPYsjNwHaE8?pid=Api&P=0&h=180" alt="Kung Pao Chicken">
+<h3>Kung Pao Chicken</h3>
+<div class="price">₹290</div>
+<button onclick="addMenuItem('Kung Pao Chicken',290)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.98pG_SBZ-yoTUpkXBUOpVgHaFn?pid=Api&P=0&h=180" alt="Sweet and Sour Pork">
+<h3>Sweet & Sour Pork</h3>
+<div class="price">₹310</div>
+<button onclick="addMenuItem('Sweet & Sour Pork',310)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://zendine.co/_next/image/?url=https:%2F%2Fdigitalpress.fra1.cdn.digitaloceanspaces.com%2Fq3w1zql%2F2023%2F07%2Fdim-sum.webp&w=3840&q=75" alt="Dim Sum">
+<h3>Dim Sum</h3>
+<div class="price">₹250</div>
+<button onclick="addMenuItem('Dim Sum',250)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://i.ytimg.com/vi/IwS-KM715i8/maxresdefault.jpg" alt="Chow Mein">
+<h3>Chow Mein</h3>
+<div class="price">₹220</div>
+<button onclick="addMenuItem('Chow Mein',220)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- ITALY -->
+<section class="country-section">
+<h2 class="country-title">🇮🇹 Italy</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://img.freepik.com/premium-photo/margherita-pizza-classic-pizza-with-tomato-mozzarella-basil-dinner_921026-35383.jpg" alt="Margherita Pizza">
+<h3>Margherita Pizza</h3>
+<div class="price">₹300</div>
+<button onclick="addMenuItem('Margherita Pizza',300)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://savouryflavor.com/assets/images/1738207608529-veiq1tf8.webp" alt="Pasta Carbonara">
+<h3>Pasta Carbonara</h3>
+<div class="price">₹280</div>
+<button onclick="addMenuItem('Pasta Carbonara',280)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.ZxWDQJAW3ppEwU0GBfgsiAHaEJ?pid=Api&P=0&h=180" alt="Risotto">
+<h3>Risotto</h3>
+<div class="price">₹310</div>
+<button onclick="addMenuItem('Risotto',310)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://thestayathomechef.com/wp-content/uploads/2017/08/Most-Amazing-Lasagna-2.jpg" alt="Lasagna">
+<h3>Lasagna</h3>
+<div class="price">₹340</div>
+<button onclick="addMenuItem('Lasagna',340)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.JDEvHcih2XoAncCqcg75DQHaHa?pid=Api&P=0&h=180" alt="Tiramisu">
+<h3>Tiramisu</h3>
+<div class="price">₹220</div>
+<button onclick="addMenuItem('Tiramisu',220)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+<!-- FRANCE -->
+<section class="country-section">
+<h2 class="country-title">🇫🇷 France</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://www.dishgen.com/_next/image?url=https%3A%2F%2Fupcdn.io%2FW142hmp%2Frecipe%2Fuploads%2F2025%2F04%2F30%2Fai-generated-1746048918477.png&w=828&q=75" alt="Croissant">
+<h3>Croissant</h3>
+<div class="price">₹140</div>
+<button onclick="addMenuItem('Croissant',140)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://editorialtelevisa.brightspotcdn.com/dims4/default/274061d/2147483647/strip/true/crop/915x515+0+0/resize/1000x563!/quality/90/?url=https%3A%2F%2Fk2-prod-editorial-televisa.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa3%2Fa9%2Fd981b9da401387a5669b43753986%2Fratatouille2.jpg" alt="Ratatouille">
+<h3>Ratatouille</h3>
+<div class="price">₹260</div>
+<button onclick="addMenuItem('Ratatouille',260)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.fpmwVMvfmPw_Kc7BFKqkhQHaE8?pid=Api&P=0&h=180" alt="Coq au Vin">
+<h3>Coq au Vin</h3>
+<div class="price">₹420</div>
+<button onclick="addMenuItem('Coq au Vin',420)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.hVy6TF7FQPBXfqe5czTqFQHaE8?pid=Api&P=0&h=180" alt="Quiche Lorraine">
+<h3>Quiche Lorraine</h3>
+<div class="price">₹280</div>
+<button onclick="addMenuItem('Quiche Lorraine',280)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.KEGB6HPj7dzKJ4jVDsdi2QHaE6?pid=Api&P=0&h=180" alt="Crème Brûlée">
+<h3>Crème Brûlée</h3>
+<div class="price">₹210</div>
+<button onclick="addMenuItem('Crème Brûlée',210)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- AMERICA -->
+<section class="country-section">
+<h2 class="country-title">🇺🇸 America</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://i.pinimg.com/originals/71/f8/dd/71f8dd52a02a233c46f1ab4d88d22f7a.png" alt="Cheeseburger">
+<h3>Cheeseburger</h3>
+<div class="price">₹240</div>
+<button onclick="addMenuItem('Cheeseburger',240)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://www.thespruceeats.com/thmb/vDlaVREm3DdAUHEJeUqv53zbWao=/4256x2832/filters:fill(auto,1)/spicy-fried-chicken-strips-3056880-hero-01-e5bad43e0d3441749f17c1b98b5486c2.jpg" alt="Fried Chicken">
+<h3>Fried Chicken</h3>
+<div class="price">₹260</div>
+<button onclick="addMenuItem('Fried Chicken',260)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.TO-bXuSOt8jtAtYn3Jz2hgHaEK?pid=Api&P=0&h=180" alt="BBQ Ribs">
+<h3>BBQ Ribs</h3>
+<div class="price">₹450</div>
+<button onclick="addMenuItem('BBQ Ribs',450)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://assets.unileversolutions.com/recipes-v3/109430-default.jpg" alt="Hot Dog">
+<h3>Hot Dog</h3>
+<div class="price">₹180</div>
+<button onclick="addMenuItem('Hot Dog',180)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://as1.ftcdn.net/v2/jpg/05/84/74/94/1000_F_584749406_eKgUOdZsgmzG7FyH7hqCmDa1qAXN9nyT.jpg" alt="Mac & Cheese">
+<h3>Mac & Cheese</h3>
+<div class="price">₹220</div>
+<button onclick="addMenuItem('Mac & Cheese',220)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- MEXICO -->
+<section class="country-section">
+<h2 class="country-title">🇲🇽 Mexico</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.ZnI-PwrP9uhBkQIfK8up1wHaFj?pid=Api&P=0&h=180" alt="Tacos al Pastor">
+<h3>Tacos al Pastor</h3>
+<div class="price">₹250</div>
+<button onclick="addMenuItem('Tacos al Pastor',250)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://www.culinarywonderland.com/_next/image?url=https:%2F%2Fcdn.culinarywonderland.com%2Fphoto%2Fch%2Fcharliecarrington_pumpkinandblackbeanenchiladas_recipe_l_622269.jpg&w=3840&q=100" alt="Enchiladas">
+<h3>Enchiladas</h3>
+<div class="price">₹270</div>
+<button onclick="addMenuItem('Enchiladas',270)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://img.taste.com.au/eAW0Y3k4/taste/2016/11/vegetarian-nachos-with-guacamole-86796-1.jpeg" alt="Guacamole Nachos">
+<h3>Guacamole Nachos</h3>
+<div class="price">₹220</div>
+<button onclick="addMenuItem('Guacamole Nachos',220)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.WihnlIQui5_6_W6Lzp-9_wHaFE?pid=Api&P=0&h=180" alt="Chiles Rellenos">
+<h3>Chiles Rellenos</h3>
+<div class="price">₹290</div>
+<button onclick="addMenuItem('Chiles Rellenos',290)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://static.vecteezy.com/system/resources/thumbnails/046/674/233/small_2x/appetizing-tamales-with-vibrant-colors-and-authentic-flavors-free-photo.jpg" alt="Tamales">
+<h3>Tamales</h3>
+<div class="price">₹240</div>
+<button onclick="addMenuItem('Tamales',240)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- INDONESIA -->
+<section class="country-section">
+<h2 class="country-title">🇮🇩 Indonesia</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://www.sugarspicenmore.com/wp-content/uploads/2022/08/Nasi-Goreng-3-rotated.jpg" alt="Nasi Goreng">
+<h3>Nasi Goreng</h3>
+<div class="price">₹260</div>
+<button onclick="addMenuItem('Nasi Goreng',260)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://png.pngtree.com/thumb_back/fw800/background/20240403/pngtree-chicken-satay-or-sate-ayam-served-with-lontong-rice-cake-and-image_15650302.jpg" alt="Satay Ayam">
+<h3>Satay Ayam</h3>
+<div class="price">₹240</div>
+<button onclick="addMenuItem('Satay Ayam',240)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://www.krumpli.co.uk/wp-content/uploads/2023/06/Spicy-Beef-Rendang-03-735x735.jpg" alt="Rendang">
+<h3>Rendang</h3>
+<div class="price">₹350</div>
+<button onclick="addMenuItem('Rendang',350)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://gezondweekmenu.nl/wp-content/uploads/2024/12/u3786375933_A_vibrant_Indonesian_Gado_Gado_salad_arranged_bea_89838137-2096-486f-816e-53dd52c40f45_1.png" alt="Gado Gado">
+<h3>Gado-Gado</h3>
+<div class="price">₹220</div>
+<button onclick="addMenuItem('Gado-Gado',220)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.gaFPbazleHdV68RaG_DIwAHaGK?pid=Api&P=0&h=180" alt="Soto Ayam">
+<h3>Soto Ayam</h3>
+<div class="price">₹230</div>
+<button onclick="addMenuItem('Soto Ayam',230)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- VIETNAM -->
+<section class="country-section">
+<h2 class="country-title">🇻🇳 Vietnam</h2>
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.UzndfmDFmykPXBZlSH0r3AHaFE?pid=Api&P=0&h=180" alt="Pho">
+<h3>Pho</h3>
+<div class="price">₹260</div>
+<button onclick="addMenuItem('Pho',260)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://www.touristsecrets.com/wp-content/uploads/2023/11/banh-mi-nam-1699454647.jpg" alt="Banh Mi">
+<h3>Banh Mi</h3>
+<div class="price">₹210</div>
+<button onclick="addMenuItem('Banh Mi',210)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.3ZK4uC5djpEqLO2BSmyQugHaEK?pid=Api&P=0&h=180" alt="Spring Roll">
+<h3>Spring Rolls</h3>
+<div class="price">₹190</div>
+<button onclick="addMenuItem('Spring Rolls',190)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://marcwiner.com/wp-content/uploads/2024/05/Bun-Cha-en-tete.webp" alt="Bun Cha">
+<h3>Bun Cha</h3>
+<div class="price">₹250</div>
+<button onclick="addMenuItem('Bun Cha',250)">Add to Feast</button>
+</div>
+
+<div class="food-card">
+<img src="https://assets.unileversolutions.com/recipes-v2/248018.jpg" alt="Banh Xeo">
+<h3>Bánh Xèo</h3>
+<div class="price">₹230</div>
+<button onclick="addMenuItem('Bánh Xèo',230)">Add to Feast</button>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addMenuItem(name, price){
+let existingItem = cart.find(item => item.name === name);
+
+if(existingItem){
+existingItem.quantity += 1;
+}else{
+cart.push({
+name:name,
+price:price,
+quantity:1
+});
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert(name + " added to Curated Feast!");
+}
+</script>
+
+© 2026 AL SAFIYAH ZAIQA BITES | Pure Taste, Global Bites
+</footer>
+
+</body>
+</html>

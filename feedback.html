@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Feedback | AL SAFIYAH ZAIQA BITES</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="feedback-page">
+
+<!-- Lantern Glow -->
+<div class="lantern l1"></div>
+<div class="lantern l2"></div>
+<div class="lantern l3"></div>
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+<h1>Share Your Dining Experience</h1>
+<p>Your voice makes our flavors even richer </p>
+</section>
+
+<!-- Feedback Form -->
+<div class="feedback-container">
+<form id="feedbackForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+
+<div class="star-rating" id="starRating">
+<button type="button" class="star" data-value="1">★</button>
+<button type="button" class="star" data-value="2">★</button>
+<button type="button" class="star" data-value="3">★</button>
+<button type="button" class="star" data-value="4">★</button>
+<button type="button" class="star" data-value="5">★</button>
+</div>
+
+<div class="mood-section">
+<p>Select Your Mood:</p>
+
+<div class="emoji-row">
+<span class="emoji" onclick="celebrateMood(this)">😊</span>
+<span class="emoji" onclick="celebrateMood(this)">😍</span>
+<span class="emoji" onclick="celebrateMood(this)">😋</span>
+<span class="emoji" onclick="celebrateMood(this)">🤩</span>
+</div>
+
+<div id="celebration-container"></div>
+</div>
+<textarea id="message" placeholder="Share your feedback..." required></textarea>
+
+<button type="submit" class="submit-btn">Submit Feedback</button>
+
+</form>
+</div>
+
+
+<div class="testimonials">
+<h2>Recent Happy Guests</h2>
+
+<div id="reviewsContainer"></div>
+
+</div>
+
+<div class="popup" id="thankPopup">
+ Thank You for Dining With Us!<br><br>
+Your feedback is precious to us 
+</div>
+
+<script src="script.js"></script>
+<script>
+const form = document.getElementById("feedbackForm");
+
+form.addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let message = document.getElementById("message").value;
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+reviews.push({
+name: name,
+message: message
+});
+
+localStorage.setItem("reviews", JSON.stringify(reviews));
+
+form.reset();
+displayReviews();
+showPopup();
+});
+
+function displayReviews(){
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+let container = document.getElementById("reviewsContainer");
+
+container.innerHTML = "";
+
+reviews.forEach(r => {
+container.innerHTML += `
+<div class="testimonial-card">
+<strong>${r.name}</strong>
+<p>${r.message}</p>
+</div>
+`;
+});
+}
+
+function showPopup(){
+let popup = document.getElementById("thankPopup");
+popup.classList.add("show");
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},2000);
+}
+
+window.onload = function(){
+displayReviews();
+}
+</script>
+</body>
+</html>

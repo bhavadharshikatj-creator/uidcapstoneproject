@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home - AL SAFIYAH ZAIQA BITES</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:
+linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+
+color:white;
+overflow-x:hidden;
+position:relative;
+padding-top:90px;
+}
+
+/* Animated luxury background */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Floating golden glow circles */
+body::before,
+body::after{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+border-radius:50%;
+background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%);
+z-index:-1;
+animation:floatGlow 8s infinite alternate ease-in-out;
+}
+
+body::before{
+top:-100px;
+left:-100px;
+}
+
+body::after{
+bottom:-100px;
+right:-100px;
+animation-delay:3s;
+}
+
+@keyframes floatGlow{
+from{transform:translate(0,0);}
+to{transform:translate(50px,50px);}
+}
+
+/* Hero section luxury glow */
+.hero-section{
+height:90vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:rgba(0,0,0,0.35);
+backdrop-filter:blur(6px);
+position:relative;
+overflow:hidden;
+}
+
+.hero-content h1{
+font-size:4rem;
+font-family:'Crimson Text',serif;
+color:#D4AF37;
+text-shadow:0 0 20px rgba(212,175,55,0.4);
+animation:fadeUp 2s ease;
+}
+
+.hero-content p{
+font-size:1.5rem;
+opacity:0.9;
+animation:fadeUp 3s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Navbar premium look */
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+background:rgba(0,0,0,0.85);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(212,175,55,0.2);
+padding:15px 0;
+}
+.nav-menu a{
+color:#D4AF37;
+text-decoration:none;
+font-weight:500;
+transition:0.3s ease;
+}
+
+.nav-menu a:hover{
+color:#fff5cc;
+text-shadow:0 0 10px rgba(212,175,55,0.8);
+}
+
+.nav-menu a:visited{
+color:#D4AF37;
+}
+
+/* Luxury slider cards */
+.slider-container{
+position:relative;
+padding:30px 60px;
+overflow:hidden;
+}
+.slider{
+display:flex;
+overflow-x:auto;
+scroll-behavior:smooth;
+gap:20px;
+}
+
+.slider::-webkit-scrollbar{
+display:none;
+}
+
+.card{
+min-width:240px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.08);
+padding:18px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 8px 30px rgba(0,0,0,0.25);
+transition:all 0.4s ease;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 30px rgba(212,175,55,0.25);
+}
+
+.card img{
+width:100%;
+height:160px;
+border-radius:18px;
+object-fit:cover;
+}
+
+/* Price styling */
+.price{
+color:#D4AF37;
+font-weight:bold;
+font-size:1.1rem;
+margin:10px;
+}
+
+/* Arrow buttons luxury */
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:50px;
+height:50px;
+font-size:24px;
+background:#D4AF37;
+color:black;
+border:none;
+cursor:pointer;
+border-radius:50%;
+z-index:10;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 20px rgba(212,175,55,0.4);
+transition:0.3s;
+}
+
+.left{
+left:10px;
+}
+
+.right{
+right:10px;
+}
+.arrow:hover{
+transform:translateY(-50%) scale(1.1);
+}
+
+.left{left:5px;}
+.right{right:5px;}
+
+/* Section headings */
+h1,h2{
+color:#D4AF37;
+font-family:'Crimson Text',serif;
+font-size:2.4rem;
+margin-bottom:20px;
+text-shadow:0 0 10px rgba(212,175,55,0.2);
+}
+
+/* Footer */
+.footer{
+background:rgba(0,0,0,0.4);
+padding:20px;
+margin-top:40px;
+border-top:1px solid rgba(212,175,55,0.2);
+}
+
+/* Floating food particles */
+.food-particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+overflow:hidden;
+}
+
+.food-particles span{
+position:absolute;
+font-size:24px;
+opacity:0.08;
+animation:floatFood linear infinite;
+}
+
+.food-particles span:nth-child(1){left:10%;animation-duration:18s;}
+.food-particles span:nth-child(2){left:25%;animation-duration:22s;}
+.food-particles span:nth-child(3){left:40%;animation-duration:20s;}
+.food-particles span:nth-child(4){left:60%;animation-duration:24s;}
+.food-particles span:nth-child(5){left:75%;animation-duration:19s;}
+.food-particles span:nth-child(6){left:90%;animation-duration:21s;}
+
+@keyframes floatFood{
+from{
+transform:translateY(100vh) rotate(0deg);
+}
+to{
+transform:translateY(-100px) rotate(360deg);
+}
+}
+
+/* Hero video styling */
+.hero-video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+filter:brightness(35%);
+}
+
+.hero-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+linear-gradient(
+135deg,
+rgba(212,175,55,0.15),
+rgba(255,255,255,0.05),
+rgba(212,175,55,0.12)
+);
+backdrop-filter: blur(2px);
+z-index:-1;
+}
+
+/* Gold shimmer logo */
+.logo-nav{
+font-weight:bold;
+font-size:1.4rem;
+background:linear-gradient(90deg,#D4AF37,#fff5cc,#D4AF37);
+background-size:200% auto;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:goldShimmer 3s linear infinite;
+}
+
+@keyframes goldShimmer{
+0%{background-position:0% center;}
+100%{background-position:200% center;}
+}
+
+/* Smoke mist behind hero */
+.hero-section::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 30% 40%, rgba(255,255,255,0.05), transparent 25%),
+radial-gradient(circle at 70% 60%, rgba(255,255,255,0.04), transparent 30%),
+radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 35%);
+animation:smokeMove 18s infinite alternate ease-in-out;
+pointer-events:none;
+z-index:0;
+}
+
+.hero-section::after{
+content:"✦ ✧ ✦";
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+font-size:28px;
+color:#D4AF37;
+letter-spacing:15px;
+opacity:0.8;
+animation:sparkle 3s infinite alternate;
+z-index:2;
+}
+
+@keyframes sparkle{
+from{
+opacity:0.4;
+transform:translateX(-50%) scale(1);
+}
+to{
+opacity:1;
+transform:translateX(-50%) scale(1.2);
+}
+}
+
+@keyframes smokeMove{
+0%{
+transform:translateX(-20px) translateY(0px);
+opacity:0.5;
+}
+50%{
+transform:translateX(20px) translateY(-10px);
+opacity:0.8;
+}
+100%{
+transform:translateX(-10px) translateY(15px);
+opacity:0.6;
+}
+}
+
+/* Candlelight flicker title glow */
+.hero-content h1{
+position:relative;
+z-index:2;
+animation:flickerGlow 3s infinite alternate;
+}
+
+@keyframes flickerGlow{
+0%{
+text-shadow:
+0 0 8px rgba(212,175,55,0.4),
+0 0 18px rgba(212,175,55,0.25);
+}
+50%{
+text-shadow:
+0 0 14px rgba(212,175,55,0.7),
+0 0 30px rgba(212,175,55,0.35);
+}
+100%{
+text-shadow:
+0 0 10px rgba(212,175,55,0.5),
+0 0 22px rgba(212,175,55,0.28);
+}
+}
+
+/* Gold floating particles */
+.gold-particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:-1;
+}
+
+.gold-particles span{
+position:absolute;
+width:6px;
+height:6px;
+background:rgba(212,175,55,0.5);
+border-radius:50%;
+box-shadow:0 0 10px rgba(212,175,55,0.4);
+animation:floatGold linear infinite;
+}
+
+.gold-particles span:nth-child(1){left:10%;animation-duration:12s;}
+.gold-particles span:nth-child(2){left:20%;animation-duration:18s;}
+.gold-particles span:nth-child(3){left:35%;animation-duration:15s;}
+.gold-particles span:nth-child(4){left:50%;animation-duration:20s;}
+.gold-particles span:nth-child(5){left:65%;animation-duration:13s;}
+.gold-particles span:nth-child(6){left:80%;animation-duration:17s;}
+.gold-particles span:nth-child(7){left:90%;animation-duration:14s;}
+
+
+/* HERO GLASS BOX */
+.hero-content{
+background:rgba(0,0,0,0.25);
+padding:40px 60px;
+border-radius:25px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(212,175,55,0.2);
+box-shadow:0 8px 30px rgba(0,0,0,0.35);
+display:inline-block;
+z-index:2;
+}
+
+/* HERO BUTTON */
+.hero-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 35px;
+background:#D4AF37;
+color:black;
+font-weight:bold;
+text-decoration:none;
+border-radius:30px;
+transition:0.3s ease;
+box-shadow:0 0 20px rgba(212,175,55,0.4);
+}
+
+.hero-btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px rgba(212,175,55,0.7);
+}
+
+/* VIDEO SLOW ZOOM */
+.hero-video{
+animation:slowZoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes slowZoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:30px;
+color:#D4AF37;
+animation:bounce 1.5s infinite;
+z-index:2;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateX(-50%) translateY(0);
+}
+50%{
+transform:translateX(-50%) translateY(10px);
+}
+}
+
+/* FEATURED DISHES */
+.featured-dishes{
+padding:60px 40px;
+text-align:center;
+background:rgba(0,0,0,0.25);
+}
+
+.featured-grid{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.featured-card{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+width:280px;
+backdrop-filter:blur(10px);
+border:1px solid rgba(212,175,55,0.2);
+box-shadow:0 8px 25px rgba(0,0,0,0.25);
+transition:0.3s;
+}
+
+.featured-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(212,175,55,0.25);
+}
+
+@keyframes floatGold{
+from{
+transform:translateY(100vh) scale(0.5);
+opacity:0;
+}
+20%{opacity:1;}
+80%{opacity:0.8;}
+to{
+transform:translateY(-100px) scale(1.2);
+opacity:0;
+}
+}
+
+#order-section {
+margin-bottom: 0;
+padding-bottom: 10px;
+}
+
+h1 {
+margin-top: 10px;
+margin-bottom: 10px;
+}
+
+.slider-container {
+padding: 10px 40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="gold-particles">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+<div class="food-particles">
+<span>🍕</span>
+<span>🍣</span>
+<span>🍜</span>
+<span>🍰</span>
+<span>🍔</span>
+<span>🍹</span>
+</div>
+
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="nav-container">
+<a href="home.html" class="logo-nav">
+<i class="fas fa-utensils"></i> AL SAFIYAH ZAIQA BITES
+</a>
+
+<ul class="nav-menu">
+<li><a href="home.html">Home</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="feedback.html">Feedback</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</div>
+</nav>
+
+
+<section class="hero-section">
+<video autoplay muted loop class="hero-video">
+<source src="https://cdn.coverr.co/videos/coverr-serving-food-in-a-restaurant-1565569079277?download=1080p" type="video/mp4">
+</video>
+
+<div class="hero-overlay"></div>
+
+<div class="hero-content">
+<h1 id="typing-text"></h1>
+<p>Pure Taste, Global Bites</p>
+<a href="menu.html" class="hero-btn">Explore Menu</a>
+</div>
+
+<div class="scroll-indicator">⌄</div>
+</section>
+
+<section class="featured-dishes">
+<h2>Chef's Specials</h2>
+
+<div class="featured-grid">
+
+<div class="featured-card">
+<h3>⭐ Chef Special</h3>
+<p>Royal Chicken Tikka Platter</p>
+</div>
+
+<div class="featured-card">
+<h3>🔥 Best Seller</h3>
+<p>Cheesy Garlic Bread Supreme</p>
+</div>
+
+<div class="featured-card">
+<h3>🍰 Dessert Pick</h3>
+<p>Chocolate Mousse Delight</p>
+</div>
+
+</div>
+</section>
+
+<section id="order-section">
+<h2 style="text-align:center; margin:20px 0;">😋 Tasty Bites & Sweet Treats</h2>
+</section>
+
+
+
+<section>
+<h1 style="text-align:center; margin-top:10px;">Starters</h1>
+
+<div class="slider-container">
+<button class="arrow left" onclick="slideLeft('starterSlider')">❮</button>
+
+<div class="slider" id="starterSlider">
+
+<div class="card"><img src="https://tse2.mm.bing.net/th/id/OIP.4PyaZilW99uLekrIqZKgrQHaD6?pid=Api&P=0&h=180"><h3>Spring Rolls</h3><p class="price">₹120</p><button onclick="addMenuItem('Spring Rolls',120)">
+Add to Feast
+</button>
+</div> 
+<div class="card"><img src="https://img.freepik.com/premium-photo/juicy-tandoori-paneer-tikka-white-background-paneer-tikka-image-photography_1020697-118609.jpg?w=2000"><h3>paneer tikkaS</h3><p class="price">₹180</p><button onclick="addMenuItem('Paneer Tikka',180)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://tse3.mm.bing.net/th/id/OIP.rvQdyh-absO6T4SccqzORwHaHa?pid=Api&P=0&h=180"><h3>Chicken Wings</h3><p class="price">₹220</p><button onclick="addMenuItem('Chicken Wings',220)">
+Add to Feast
+</button></div>
+<div class="card"><img src="https://tse4.mm.bing.net/th/id/OIP.fDRUA3TTWZk715DkoyWPqQHaEo?pid=Api&P=0&h=180"><h3>samosa</h3><p class="price">₹60</p><button onclick="addMenuItem('Samosa',60)">
+Add to Feast
+</button></div>
+<div class="card"><img src="https://tse1.mm.bing.net/th/id/OIP.SXMmQkeB71wvNGGAY-VtGgHaE8?pid=Api&P=0&h=180"><h3>Pakora</h3><p class="price">₹90</p><button onclick="addMenuItem('Pakora',90)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://tse2.mm.bing.net/th/id/OIP.nVkw4-DqH9vtYpMOvb5GnwHaEJ?pid=Api&P=0&h=180"><h3>Fries</h3><p class="price">₹110</p><button onclick="addMenuItem('French Fries',100)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://tse4.mm.bing.net/th/id/OIP.pe6R-JVYMo-tsIw0Bue_LgHaHa?pid=Api&P=0&h=180"><h3>Nachos</h3><p class="price">₹150</p><button onclick="addMenuItem('Nachos',150)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://tse2.mm.bing.net/th/id/OIP.gMRcWV6vOnpWrTo9G7Nd8QHaE6?pid=Api&P=0&h=180"><h3>Chicken Tikka</h3><p class="price">₹200</p><button onclick="addMenuItem('Chicken Tikka',200)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://www.whiskaffair.com/wp-content/uploads/2019/11/Veg-Cutlet-1-3.jpg" alt="Veg Cutlet"><h3>Veg Cutlet</h3><p class="price">₹80</p><button onclick="addMenuItem('Veg Cutlet',80)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://www.sugarsaltmagic.com/wp-content/uploads/2022/12/Cheesy-Garlic-Pull-Apart-Bread-8.jpg" alt="Garlic Bread"><h3>Garlic Bread</h3><p class="price">₹130</p><button onclick="addMenuItem('Garlic Bread',130)">Add to Feast</button>
+</div>
+
+</div>
+
+<button class="arrow right" onclick="slideRight('starterSlider')">❯</button>
+</div>
+</section>
+
+
+<section>
+<h1 style="text-align:center"> Desserts</h1>
+
+<div class="slider-container">
+<button class="arrow left" onclick="slideLeft('dessertSlider')">❮</button>
+
+<div class="slider" id="dessertSlider">
+
+<div class="card"><img src="https://png.pngtree.com/background/20230318/original/pngtree-beautiful-and-delicious-chocolate-cake-presentation-picture-image_2150564.jpg" alt="Chocolate Cake"><h3>Cake</h3><p class="price">₹200</p><button onclick="addMenuItem('Cake',200)">
+Add to Feast
+</button></div>
+<div class="card"><img src="https://wallpapers.com/images/hd/ice-cream-pictures-93ucnuf5kr7ghmhg.jpg" alt="Ice Cream"><h3>Ice Cream</h3><p class="price">₹120</p><button onclick="addMenuItem('Ice Cream',120)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://tse1.mm.bing.net/th/id/OIP.G3PgBqy-X46fWxdaNVFE-QHaEK?pid=Api&P=0&h=180" alt="Gulab Jamun"><h3>Gulab Jamun</h3><p class="price">₹100</p><button onclick="addMenuItem('Gulab Jamun',100)">Add to Feast</button>
+</div>
+
+<div class="card"><img src="https://yourfoodfantasy.com/wp-content/webpc-passthru.php?src=https://yourfoodfantasy.com/wp-content/uploads/2015/10/Rasgulla-Recipe-YourFoodFantasy.com_-1024x688.jpg&nocache=1" alt="Rasgulla"><h3>Rasgulla</h3><p class="price">₹90</p><button onclick="addMenuItem('Rasgulla',90)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://thumbs.dreamstime.com/b/close-up-freshly-baked-brownies-rich-chocolate-dark-crusty-surface-moist-interior-chewy-texture-perfect-347291822.jpg" alt="Brownie"><h3>Brownie</h3><p class="price">₹150</p><button onclick="addMenuItem('Brownie',150)">
+Add to Feast
+</button></div>
+<div class="card"><img src="https://tse3.mm.bing.net/th/id/OIP.VO6TPomTzyH_D1mhkcsB_wHaHa?pid=Api&P=0&h=180" alt="Cupcake"><h3>Cupcake</h3><p class="price">₹80</p><button onclick="addMenuItem('Cupcake',130)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://www.cookingclassy.com/wp-content/uploads/2020/02/chocolate-mousse-3.jpg" alt="Chocolate Mousse"><h3>Mousse</h3><p class="price">₹170</p><button onclick="addMenuItem('Mousse',170)">Add to Feast</button>
+</div>
+
+<div class="card"><img src="https://tse1.mm.bing.net/th/id/OIP.cxIH_xAwSpXr5Psx3MC6sQHaEO?pid=Api&P=0&h=180" alt="Pudding"><h3>Pudding</h3><p class="price">₹140</p><button onclick="addMenuItem('Pudding',140)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://png.pngtree.com/background/20230617/original/pngtree-chocolate-donuts-with-sugar-sprinkles-and-chocolate-icing-in-3d-rendering-picture-image_3697589.jpg" alt="Donut"><h3>Donut</h3><p class="price">₹90</p><button onclick="addMenuItem('Donut',90)">Add to Feast</button>
+</div>
+<div class="card"><img src="https://static.vecteezy.com/system/resources/previews/036/034/464/non_2x/ai-generated-butter-plate-waffle-food-photo.jpg" alt="Waffle"><h3>Waffle</h3><p class="price">₹160</p><button onclick="addMenuItem('Waffle',160)">Add to Feast</button>
+</div>
+
+</div>
+
+<button class="arrow right" onclick="slideRight('dessertSlider')">❯</button>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p style="text-align:center">© 2026 AL SAFIYAH ZAIQA BITES</p>
+</footer>
+
+<script>
+function slideLeft(id){
+document.getElementById(id).scrollLeft -= 300;
+}
+function slideRight(id){
+document.getElementById(id).scrollLeft += 300;
+}
+
+const text = "Explore Flavors from Around the World";
+let i = 0;
+
+function typeWriter(){
+if(i < text.length){
+document.getElementById("typing-text").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,80);
+}
+}
+
+window.addEventListener("load", function(){
+typeWriter();
+});
+
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
